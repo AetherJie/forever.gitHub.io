@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3e1e8" />
+    <meta name="description" content="把一起吃过的饭、看过的晚霞、赶赴彼此的车程和所有小事，装订成一册属于我们的恋爱日志。" />
+    <title>我们的慢慢来 · 恋爱日志</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+    <style>
+
+
+      .year-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: #fffaf5;
+        background: #261d1a;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+      .year-gate.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+      .year-gate__photo, .year-gate__veil { position: absolute; inset: 0; }
+      .year-gate__photo { background: url('assets/sixth-date-cover.jpg') center 35% / cover no-repeat; filter: blur(9px) saturate(0.82); transform: scale(1.1); opacity: 0.52; animation: yearGateDrift 16s ease-in-out infinite alternate; }
+      .year-gate__veil { background: linear-gradient(118deg, rgba(33, 21, 18, 0.9), rgba(78, 45, 37, 0.7) 53%, rgba(15, 12, 13, 0.82)); }
+      .year-gate__content { position: relative; width: min(720px, calc(100vw - 48px)); padding: 48px 4px; text-align: center; }
+      .year-gate__year { margin: 0 0 13px; color: #f2b9a9; font: 500 clamp(56px, 9vw, 108px)/0.78 var(--hand); letter-spacing: .04em; opacity: 0; animation: yearGateReveal .9s .25s forwards; }
+      .year-gate__line { margin: 0 0 26px; font: 500 10px var(--mono); letter-spacing: .28em; opacity: 0; animation: yearGateReveal .8s .62s forwards; }
+      .year-gate h1 { margin: 0; font: 500 clamp(32px, 5vw, 58px)/1.28 var(--serif); letter-spacing: .01em; opacity: 0; animation: yearGateReveal .9s .92s forwards; }
+      .year-gate h1 em { color: #f3aa9b; font-family: var(--hand); font-style: normal; letter-spacing: .02em; }
+      .year-gate__copy { max-width: 380px; margin: 24px auto 30px; color: rgba(255,250,245,.82); font-size: 14.5px; line-height: 1.9; opacity: 0; animation: yearGateReveal .8s 1.2s forwards; }
+      .year-gate__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; opacity: 0; animation: yearGateReveal .8s 1.43s forwards; }
+      .year-gate__actions button { min-height: 46px; padding: 0 24px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; font: 500 13.5px var(--serif); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 10px 26px rgba(0,0,0,.22); cursor: pointer; transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s ease; }
+      .year-gate__actions button:hover { transform: translateY(-2px); }
+      .year-gate__primary { color: #2f1b17; background: rgba(255,250,245,.92); }
+      .year-gate__secondary { color: #fffaf5; background: rgba(255,255,255,.14); }
+      .year-gate__hint { margin: 22px 0 0; color: rgba(255,250,245,.56); font: 10px var(--mono); letter-spacing: .12em; opacity: 0; animation: yearGateReveal .8s 1.65s forwards; }
+      @keyframes yearGateReveal { to { opacity: 1; transform: translateY(0); } }
+      @keyframes yearGateDrift { from { transform: scale(1.1) translate3d(-1%,-1%,0); } to { transform: scale(1.17) translate3d(1%,1%,0); } }
+      @media (max-width: 540px) { .year-gate__content { width: min(100% - 36px, 440px); padding-top: 20px; } .year-gate h1 { font-size: 38px; } .year-gate__actions { display: grid; } .year-gate__actions button { width: 100%; } }
+      @media (prefers-reduced-motion: reduce) { .year-gate *, .year-gate__photo { animation: none !important; } .year-gate__year, .year-gate__line, .year-gate h1, .year-gate__copy, .year-gate__actions, .year-gate__hint { opacity: 1; } }
+      .year-review { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; overflow: hidden; color: #fffaf5; background: #181514; isolation: isolate; }
+      .year-review[hidden] { display: none; }
+      .year-review__wash { position: absolute; inset: -8%; background: center/cover no-repeat; filter: blur(32px) brightness(.36) saturate(.8); transform: scale(1.08); opacity: .8; transition: background-image .4s ease; z-index: -2; }
+      .year-review::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(91,60,53,.18), rgba(14,13,14,.62) 75%); z-index: -1; }
+      .year-review__top { position: absolute; inset: 24px 30px auto; display: flex; align-items: center; justify-content: space-between; font: 10px var(--mono); letter-spacing: .2em; color: rgba(255,250,245,.7); }
+      .year-review__top button, .year-review__skip { color: #fffaf5; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 8px 22px rgba(0,0,0,.22); padding: 9px 16px; font: 12.5px var(--serif); cursor: pointer; transition: background .2s ease, transform .2s ease; }
+      .year-review__top button:hover, .year-review__skip:hover { background: rgba(255,255,255,.24); transform: translateY(-1px); }
+      .review-slide { width: min(840px, calc(100vw - 48px)); max-height: 82dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; transition: opacity .22s ease, transform .22s ease; }
+      .review-slide.is-changing { opacity: 0; transform: scale(.985); }
+      .review-slide__frame { position: relative; display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; overflow: hidden; padding: 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.13); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 30px 92px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.06); }
+      .review-tile { position: relative; margin: 0; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; background: rgba(0,0,0,.18); animation: reviewTileIn .45s both; }
+      .review-tile img, .review-tile video { display: block; width: auto; height: auto; max-width: min(792px, calc(100vw - 76px)); max-height: calc(78dvh - 110px); object-fit: contain; border-radius: 10px; }
+      .review-tile video { position: relative; z-index: 1; }
+      .review-tile__label { display: none; }
+      @keyframes reviewTileIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+      .review-slide__caption { width: min(560px, 100%); display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; min-height: 32px; padding: 0 4px; }
+      .review-slide__caption > span:first-child { color: #f3b8a8; font: 11px var(--mono); letter-spacing: .06em; }
+      .review-slide__caption strong { grid-column: 1 / -1; font: 500 16px/1.45 var(--serif); color: #fffaf5; }
+      .review-slide__count { grid-column: 2; grid-row: 1; color: rgba(255,250,245,.58); font: 10px var(--mono); letter-spacing: .12em; }
+      .year-review__progress { position: absolute; inset: auto 0 0; height: 2px; background: rgba(255,255,255,.16); }
+      .year-review__progress span { display: block; width: 0; height: 100%; background: #f0a898; box-shadow: 0 0 12px #f0a898; }
+      .year-blessing { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; opacity: 0; transform: scale(.98); transition: opacity 1.1s ease, transform 1.1s ease; pointer-events: none; }
+      .year-blessing.is-visible { opacity: 1; transform: scale(1); }
+      .year-blessing > p:first-child { margin: 0 0 26px; color: #f2b9a9; font: 10px var(--mono); letter-spacing: .25em; }
+      .year-blessing h2 { margin: 0; font: 500 clamp(40px,6.5vw,76px)/1.28 var(--serif); letter-spacing: .01em; text-shadow: 0 5px 34px rgba(0,0,0,.22); }
+      .year-blessing h2 em { color: #f3aa9b; font-family: var(--hand); font-style: normal; letter-spacing: .02em; }
+      .year-blessing__rule { width: 44px; height: 1px; margin: 30px auto 22px; background: #efaa9b; }
+      .year-blessing__copy { color: rgba(255,250,245,.82); font-size: 14px; line-height: 2.1; }
+      .year-blessing__signature { margin-top: 26px; color: rgba(255,250,245,.65); font: 12px var(--serif); letter-spacing: .1em; }
+      .year-blessing__signature i { color: #f2a195; font-style: normal; margin-left: 6px; }
+      .year-review.is-blessing .review-slide, .year-review.is-blessing .year-review__top, .year-review.is-blessing .year-review__progress { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+      .year-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .year-review__skip { position: absolute; right: 28px; bottom: 24px; opacity: 0; transition: opacity .5s ease; }
+      .year-review.is-blessing .year-review__skip { opacity: 1; }
+      .year-review.is-scattering .year-blessing { opacity: 0; transform: scale(1.04); filter: blur(5px); transition: opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease; }
+      @media (max-width: 600px) { .year-review__top { inset: max(12px, env(safe-area-inset-top)) 16px auto; font-size: 9px; } .year-review__top button { padding: 8px 11px; font-size: 11px; } .review-slide { width: calc(100vw - 32px); max-height: 78dvh; gap: 12px; } .review-slide__frame { padding: 8px; border-radius: 13px; } .review-tile { border-radius: 8px; } .review-tile img, .review-tile video { max-width: calc(100vw - 50px); max-height: calc(74dvh - 116px); border-radius: 8px; } .review-slide__caption { gap: 4px 10px; } .review-slide__caption strong { font-size: 14px; } .year-blessing__copy { font-size: 12px; } .year-review__skip { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); } }
+      @media (prefers-reduced-motion: reduce) { .year-review *, .year-review__wash { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+      /* Prevent content flash before lockscreen style.css loads */
+      body.is-pass-locked {
+        overflow: hidden;
+      }
+      body.is-pass-locked > *:not(#passGate) {
+        visibility: hidden;
+      }
+    </style>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="is-pass-locked">
+    <section class="pass-gate" id="passGate" aria-labelledby="passGateTitle" role="dialog" aria-modal="true">
+      <div class="welcome-book">
+        <div class="welcome-cover" aria-hidden="true">
+          <img src="assets/sixth-date-cover.jpg" alt="" />
+          <div class="welcome-cover__caption">
+            <span>11 / 14 · 第六次约会</span>
+            <strong>镜头里，是我们。</strong>
+          </div>
+        </div>
+        <div class="pass-card" id="passCard">
+          <div class="pass-emblem" aria-hidden="true">♥</div>
+          <p class="pass-eyeline">私藏画册</p>
+          <h2 id="passGateTitle">我们的慢慢来</h2>
+          <p class="pass-sub">输入密码解锁记录，或以游客身份仅浏览</p>
+          <form class="pass-form" id="passForm" autocomplete="off" novalidate>
+            <div class="pass-input-wrap" id="passInputWrap">
+              <input class="pass-input" id="passInput" type="password" inputmode="numeric" aria-label="访问密码" placeholder=" " autocomplete="current-password" required />
+              <label class="pass-floating-label" for="passInput">请输入访问密码</label>
+              <button class="pass-toggle" id="passToggle" type="button" aria-label="显示或隐藏密码">显示</button>
+            </div>
+            <p class="pass-error" id="passError" role="alert"></p>
+            <button class="pass-submit" type="submit">解锁进入 <span aria-hidden="true">♥</span></button>
+          </form>
+          <button class="pass-guest" id="guestEnterBtn" type="button">游客浏览（仅查看）</button>
+        </div>
+      </div>
+    </section>
+    <section class="guest-splash" id="guestSplash" aria-label="游客欢迎界面" role="dialog" aria-modal="true" hidden>
+      <div class="guest-splash__bg" aria-hidden="true"></div>
+      <div class="guest-splash__veil" aria-hidden="true"></div>
+      <div class="guest-splash__content" id="guestSplashContent">
+        <p class="guest-splash__eyeline">我们的慢慢来</p>
+        <h2 class="guest-splash__title">
+          <span>欢迎翻阅</span>
+          <em>我们的恋爱日志</em>
+        </h2>
+        <div class="guest-splash__rule" aria-hidden="true"></div>
+        <p class="guest-splash__sub">这里收着一起走过的日子、晚霞与光影，愿这份温柔也能被你看见。</p>
+        <span class="guest-splash__hint">轻触画面即可进入</span>
+      </div>
+      <canvas class="guest-splash__canvas" id="guestSplashCanvas" aria-hidden="true"></canvas>
+    </section>
+    <section class="year-gate" id="yearGate" aria-labelledby="yearGateTitle" role="dialog" aria-modal="true">
+      <div class="year-gate__photo" aria-hidden="true"></div><div class="year-gate__veil" aria-hidden="true"></div>
+      <div class="year-gate__content">
+        <p class="year-gate__year">2027</p><p class="year-gate__line">新的一年，慢慢来。</p>
+        <h1 id="yearGateTitle">要不要一起回顾，<br /><em>我们走过的这一年？</em></h1>
+        <p class="year-gate__copy">从第一次约会的晚霞，到后来每一个被好好记住的瞬间。</p>
+        <div class="year-gate__actions"><button class="year-gate__primary" id="reviewYear" type="button">回顾我们的故事</button><button class="year-gate__secondary" id="beginYear" type="button">写下新一年的第一页</button></div>
+        <p class="year-gate__hint">按 Esc 也可以翻开日记</p>
+      </div>
+    </section>
+    <section class="year-review" id="yearReview" aria-label="我们的年度回顾" aria-live="polite" hidden>
+      <audio id="reviewMusic" preload="none" src="assets/review-theme.mp3"></audio>
+      <div class="year-review__wash" id="reviewWash" aria-hidden="true"></div>
+      <div class="year-review__top"><span id="reviewChapter">OUR YEAR IN MOMENTS</span><button id="skipReview" type="button">跳到新年祝福</button></div>
+      <div class="review-slide" id="reviewSlide">
+        <div class="review-slide__frame" id="reviewFrame"></div>
+        <div class="review-slide__caption"><span id="reviewDate"></span><strong id="reviewTitle"></strong><span class="review-slide__count" id="reviewCount"></span></div>
+      </div>
+      <div class="year-review__progress"><span id="reviewProgress"></span></div>
+      <div class="year-blessing" id="yearBlessing" aria-hidden="true">
+        <p>2027 · 未完待续</p>
+        <h2>新的一年，<br /><em>也想和你一起。</em></h2>
+        <div class="year-blessing__rule"></div>
+        <p class="year-blessing__copy">愿我们继续分享晚霞、好吃的饭，和每一个舍不得结束的瞬间。<br />明年的故事，还请你和我一起慢慢写。</p>
+        <span class="year-blessing__signature">爱你，明年也要在一起。 <i>♥</i></span>
+      </div>
+      <canvas class="year-particles" id="yearParticles" aria-hidden="true"></canvas>
+      <button class="year-review__skip" id="finishReview" type="button">进入我们的日记</button>
+    </section>
+    <div class="ambient-glass-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">♥</span>
+          <span class="brand-text">
+            <strong>我们的慢慢来</strong>
+            <small>恋爱手记</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#archive">记忆画册</a>
+          <a href="#moments" class="nav-moments">心动碎片</a>
+          <a href="#milestones">时间坐标</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="pill-counter" id="headerDateBtn" type="button" title="设置相遇日期">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>第 <b id="headerDayCount">∞</b> 天</span>
+          </button>
+          <button class="btn-unlock-mode" id="unlockEditorBtn" type="button">密码解锁</button>
+          <button class="btn-primary" id="openComposer" type="button">
+            <span>写今天</span>
+            <span class="btn-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="guest-welcome" id="guestWelcome" role="status">
+        <span class="guest-welcome__mark" aria-hidden="true">♥</span>
+        <div class="guest-welcome__text">
+          <strong>欢迎翻阅我们的恋爱日志</strong>
+          <span>这里收着一起走过的日子与光影，愿这份温柔也能被你看见。</span>
+        </div>
+      </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyeline">我们的恋爱手记</p>
+
+            <h1 id="hero-title">
+              把平凡的日子，<br />
+              装订成<em>我们的年鉴。</em>
+            </h1>
+
+            <p class="hero-lead">
+              从猫咖的橘色晚霞、明水古城的水巷灯火，到车站分吃的一块甜点、跨城奔赴的高铁车厢——每一页，都是我们一起走过的证据。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn-ink" href="#archive">翻开画册</a>
+              <button class="btn-ghost" id="editDate" type="button">设置纪念日</button>
+            </div>
+
+            <div class="hero-stats" id="milestones">
+              <div class="stat-card">
+                <span class="stat-label">相伴日数</span>
+                <div class="stat-value">
+                  <strong id="dayCount">∞</strong>
+                  <span>天</span>
+                </div>
+                <p class="stat-note">你是我藏在心底的浪漫宇宙</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">收录日记</span>
+                <div class="stat-value">
+                  <strong id="entryCountStat">09</strong>
+                  <span>篇</span>
+                </div>
+                <p class="stat-note">共珍藏 <span id="photoCountStat">24</span> 帧光影瞬间</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase" aria-label="精选回忆封面">
+            <figure class="showcase-card showcase-card--main">
+              <img src="assets/sixth-date-cover.jpg" alt="我们的合照" data-title="镜头里，是我们" />
+              <figcaption>
+                <span>11 / 14</span>
+                <em>镜头里，是我们。</em>
+              </figcaption>
+            </figure>
+
+            <div class="showcase-stack">
+              <figure class="showcase-card">
+                <img src="assets/third-date-water-town.jpg" alt="明水古城的水巷与老街" data-title="明水古城的水巷与老街" />
+                <figcaption>
+                  <strong>明水古城</strong>
+                  <span>10 / 10</span>
+                </figcaption>
+              </figure>
+
+              <figure class="showcase-card">
+                <img src="assets/first-date-sunset.jpg" alt="第一次约会时的粉橘色晚霞" data-title="第一次约会时的粉橘色晚霞" />
+                <figcaption>
+                  <strong>十月晚霞</strong>
+                  <span>10 / 01</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-section" id="archive" aria-labelledby="archive-title">
+        <div class="archive-header">
+          <div class="archive-heading">
+            <p class="eyeline">按时间翻阅</p>
+            <h2 id="archive-title">记忆画册</h2>
+          </div>
+
+          <div class="archive-controls">
+            <div class="filter-pills" id="monthFilters" role="tablist" aria-label="按月份筛选"></div>
+
+            <div class="view-switch" role="group" aria-label="切换浏览视图">
+              <button class="view-btn is-active" id="viewSpread" type="button" aria-pressed="true">手账视图</button>
+              <button class="view-btn" id="viewGallery" type="button" aria-pressed="false">胶片墙</button>
+            </div>
+
+            <button class="btn-outline" id="openComposer2" type="button">
+              <span aria-hidden="true">+</span>
+              <span>记录新的一页</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timelineList"></div>
+        <div class="gallery-wall" id="galleryGrid" hidden></div>
+        <div class="empty-note" id="emptyNote">这个时间段还没有日记，去写下今天的小小心动吧。</div>
+      </section>
+
+      <section class="moments-section" id="moments" aria-labelledby="moments-title">
+        <div class="moments-inner">
+          <div class="moments-head">
+            <div>
+              <p class="eyeline">日常记录</p>
+              <h2 id="moments-title">随时写下心动碎片</h2>
+            </div>
+            <p class="moments-desc">不用等到特别的节日，挑选一张便签，就能马上记录今天的小事。</p>
+          </div>
+
+          <div class="moments-grid" id="momentsGrid">
+            <button class="moment-note moment-note--peach" data-prompt="一起散步" type="button">
+              <span class="note-meta">日常</span>
+              <strong>一起散步</strong>
+              <span class="note-action">写下这一刻</span>
+            </button>
+            <button class="moment-note moment-note--sage" data-prompt="今天也想你" type="button">
+              <span class="note-meta">想念</span>
+              <strong>今天也想你</strong>
+              <span class="note-action">写下这一刻</span>
+            </button>
+            <button class="moment-note moment-note--amber" data-prompt="喝到好喝的咖啡" type="button">
+              <span class="note-meta">味道</span>
+              <strong>好喝的咖啡</strong>
+              <span class="note-action">写下这一刻</span>
+            </button>
+            <button class="moment-note moment-note--rose" data-prompt="一个拥抱" type="button">
+              <span class="note-meta">此刻</span>
+              <strong>一个拥抱</strong>
+              <span class="note-action">写下这一刻</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>我们的慢慢来 · 私人恋爱手记</span>
+        <span>认真生活，慢慢相爱 <i>♥</i> <span id="year"></span></span>
+      </div>
+    </footer>
+
+    <dialog id="composer" class="modal-dialog">
+      <form method="dialog" id="entryForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyeline">新的一页</p>
+            <h2>把今天收进画册</h2>
+          </div>
+          <button class="icon-button" id="composerClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="form-row">
+          <label>日期<input type="date" id="entryDate" required /></label>
+          <label>标题<input type="text" id="entryTitle" maxlength="36" placeholder="比如：在雨里等到的热奶茶" required /></label>
+        </div>
+        <label>想说的话<textarea id="entryText" rows="4" maxlength="400" placeholder="今天发生了什么让你想留住的事？"></textarea></label>
+        <label class="upload-label">
+          <span>添加照片（可多选）</span>
+          <input type="file" id="entryPhotos" accept="image/*" multiple />
+          <small>照片会自动压缩；启用云端同步后，对方打开网页也能看到</small>
+        </label>
+        <div class="preview" id="photoPreview"></div>
+        <button class="btn-save" value="default">把这页收好 <span>♥</span></button>
+      </form>
+    </dialog>
+
+    <dialog id="dateDialog" class="modal-dialog modal-dialog--compact">
+      <form method="dialog" id="dateForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyeline">纪念日</p>
+            <h2>我们从哪天开始？</h2>
+          </div>
+          <button class="icon-button" id="dateDialogClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <label>相遇 / 在一起的日期<input type="date" id="loveDate" required /></label>
+        <button class="btn-save" value="default">保存日期 <span>♥</span></button>
+      </form>
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox" aria-label="照片预览">
+      <div class="lightbox-frame">
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
+        <figure class="lightbox-figure">
+          <button class="lightbox-close icon-button" id="lightboxClose" type="button" aria-label="关闭预览">×</button>
+          <img id="lightboxImg" src="" alt="" />
+          <figcaption class="lightbox-meta">
+            <div>
+              <span class="lightbox-date" id="lightboxDate"></span>
+              <strong id="lightboxTitle"></strong>
+            </div>
+            <span id="lightboxCounter"></span>
+          </figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张">›</button>
+      </div>
+    </dialog>
+
+    <div class="sync-toast" id="syncToast" role="status" aria-live="polite"></div>
+
+    <script>
+const $ = (s) => document.querySelector(s);
+// 部署好 Cloudflare Worker 后，将你的 Worker 域名填入下方（例如 'https://love-diary-sync.xxx.workers.dev'）
+const CLOUD_API_URL = 'https://love-diary-sync.aetherjie-diary.workers.dev';
+const passSessionKey = 'love-diary-unlocked';
+const passModeKey = 'love-diary-mode';
+const passValueKey = 'love-diary-pass';
+const passDigest = 'MjYxMDAz';
+const passGate = $('#passGate');
+const passCard = $('#passCard');
+const passInputWrap = $('#passInputWrap');
+const passInput = $('#passInput');
+const passError = $('#passError');
+const passToggle = $('#passToggle');
+
+function clearPassError() {
+  passInputWrap?.classList.remove('is-invalid', 'is-shaking');
+  passInput?.removeAttribute('aria-invalid');
+  passError?.classList.remove('is-visible');
+}
+
+function showPassError(msg) {
+  if (!passError) return;
+  passError.textContent = msg;
+  passError.classList.remove('is-visible');
+  void passError.offsetWidth;
+  passError.classList.add('is-visible');
+
+  passInputWrap?.classList.add('is-invalid');
+  passInput?.setAttribute('aria-invalid', 'true');
+  passInputWrap?.classList.remove('is-shaking');
+  if (passInputWrap) void passInputWrap.offsetWidth;
+  passInputWrap?.classList.add('is-shaking');
+}
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = $('#syncToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-show');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => el.classList.remove('is-show'), 3200);
+}
+
+function getCloudPass() {
+  return sessionStorage.getItem(passValueKey) || '';
+}
+
+function isGuestMode() {
+  return document.body.classList.contains('is-guest-mode');
+}
+
+function applyAccessMode(mode) {
+  const guest = mode === 'guest';
+  document.body.classList.toggle('is-guest-mode', guest);
+  const beginBtn = $('#beginYear');
+  if (beginBtn) beginBtn.textContent = guest ? '直接翻开日记' : '写下新一年的第一页';
+  if (guest) {
+    const yg = $('#yearGate');
+    if (yg) {
+      yg.classList.add('is-leaving');
+      yg.hidden = true;
+    }
+    const yr = $('#yearReview');
+    if (yr) yr.hidden = true;
+  }
+}
+
+function unlockPage(mode = 'editor', immediate = false) {
+  applyAccessMode(mode);
+  document.body.classList.remove('is-pass-locked');
+  if (!passGate) return;
+  if (immediate) {
+    passGate.hidden = true;
+    passGate.classList.add('is-unlocked');
+  } else {
+    passGate.classList.add('is-unlocked');
+    setTimeout(() => { passGate.hidden = true; }, 460);
+    syncFromCloud();
+  }
+}
+
+if (sessionStorage.getItem(passSessionKey) === '1') {
+  let savedMode = sessionStorage.getItem(passModeKey) || 'editor';
+  if (savedMode === 'editor' && !sessionStorage.getItem(passValueKey)) savedMode = 'guest';
+  unlockPage(savedMode, true);
+}
+
+passInput?.addEventListener('input', () => {
+  if (passInputWrap?.classList.contains('is-invalid') || passError?.classList.contains('is-visible')) {
+    clearPassError();
+  }
+});
+
+passToggle?.addEventListener('click', () => {
+  const show = passInput.type === 'password';
+  passInput.type = show ? 'text' : 'password';
+  passToggle.textContent = show ? '隐藏' : '显示';
+  passInput.focus();
+});
+
+let guestSplashTimer = 0;
+let guestSplashFadeTimer = 0;
+let guestSplashFrame = 0;
+let guestSplashScattering = false;
+
+function finishGuestSplash() {
+  window.clearTimeout(guestSplashTimer);
+  window.clearTimeout(guestSplashFadeTimer);
+  cancelAnimationFrame(guestSplashFrame);
+  guestSplashScattering = false;
+  const splash = $('#guestSplash');
+  if (!splash) return;
+  splash.hidden = true;
+  splash.classList.remove('is-scattering', 'is-fading');
+  const canvas = $('#guestSplashCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    ctx?.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+async function scatterGuestSplash() {
+  const splash = $('#guestSplash');
+  const canvas = $('#guestSplashCanvas');
+  if (!splash || splash.hidden || guestSplashScattering) return;
+  guestSplashScattering = true;
+  window.clearTimeout(guestSplashTimer);
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !canvas) {
+    splash.classList.add('is-fading');
+    guestSplashFadeTimer = window.setTimeout(finishGuestSplash, 420);
+    return;
+  }
+
+  try {
+    await Promise.race([
+      document.fonts?.ready || Promise.resolve(),
+      new Promise((resolve) => window.setTimeout(resolve, 350))
+    ]);
+  } catch (err) {}
+
+  if (splash.hidden || !guestSplashScattering) return;
+
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    finishGuestSplash();
+    return;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const off = document.createElement('canvas');
+  off.width = Math.round(w * dpr);
+  off.height = Math.round(h * dpr);
+  const octx = off.getContext('2d');
+  if (!octx) {
+    finishGuestSplash();
+    return;
+  }
+  octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  octx.textAlign = 'center';
+  octx.textBaseline = 'middle';
+  octx.fillStyle = '#fff8f0';
+
+  const line1El = splash.querySelector('.guest-splash__title span');
+  const line2El = splash.querySelector('.guest-splash__title em');
+  const rect1 = line1El ? line1El.getBoundingClientRect() : null;
+  const rect2 = line2El ? line2El.getBoundingClientRect() : null;
+  if (rect1 && rect1.width > 0 && rect1.height > 0 && rect2 && rect2.width > 0 && rect2.height > 0) {
+    const cs1 = getComputedStyle(line1El);
+    const cs2 = getComputedStyle(line2El);
+    octx.font = `400 ${parseFloat(cs1.fontSize) || 40}px ${cs1.fontFamily}`;
+    if ('letterSpacing' in octx) octx.letterSpacing = cs1.letterSpacing || '0px';
+    octx.fillText(line1El.textContent.trim(), rect1.left + rect1.width / 2, rect1.top + rect1.height / 2);
+    octx.font = `400 ${parseFloat(cs2.fontSize) || 52}px ${cs2.fontFamily}`;
+    if ('letterSpacing' in octx) octx.letterSpacing = cs2.letterSpacing || '0px';
+    octx.fillText(line2El.textContent.trim(), rect2.left + rect2.width / 2, rect2.top + rect2.height / 2);
+    if ('letterSpacing' in octx) octx.letterSpacing = '0px';
+  } else {
+    const size1 = Math.min(58, Math.max(32, w * 0.095));
+    const size2 = Math.min(76, Math.max(38, w * 0.118));
+    const centerY = h * 0.44;
+    octx.font = `400 ${size1}px "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif`;
+    octx.fillText('欢迎翻阅', w / 2, centerY - size2 * 0.56);
+    octx.font = `400 ${size2}px "Ma Shan Zheng", "Kaiti SC", "STKaiti", cursive`;
+    octx.fillText('我们的恋爱日志', w / 2, centerY + size1 * 0.72);
+  }
+
+  const imgData = octx.getImageData(0, 0, off.width, off.height).data;
+  const palette = ['#fff8f0', '#f4b8a6', '#ecc896', '#d9786a'];
+  let stride = Math.max(4, Math.round((w > 640 ? 6 : 5) * dpr));
+  let particles = [];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    particles = [];
+    for (let y = 0; y < off.height; y += stride) {
+      for (let x = 0; x < off.width; x += stride) {
+        if (imgData[(y * off.width + x) * 4 + 3] > 96) {
+          const px = x / dpr;
+          const py = y / dpr;
+          particles.push({
+            x: px,
+            y: py,
+            vx: 0.45 + (Math.random() - 0.35) * 2.4,
+            vy: -0.45 - Math.random() * 2.1,
+            delay: ((px / Math.max(1, w)) * 0.32 + Math.random() * 0.14) * 850,
+            dur: 900 + Math.random() * 650,
+            size: 1.05 + Math.random() * 1.85,
+            sway: Math.random() * Math.PI * 2,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+    }
+    if (particles.length <= 2400) break;
+    stride += Math.max(1, Math.round(dpr));
+  }
+
+  splash.classList.add('is-scattering');
+  const startAt = performance.now();
+  const totalDur = 1750;
+  guestSplashFadeTimer = window.setTimeout(() => splash.classList.add('is-fading'), 1280);
+
+  const tick = (now) => {
+    const elapsed = now - startAt;
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (elapsed < p.delay) {
+        ctx.globalAlpha = 0.94;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+      const local = (elapsed - p.delay) / p.dur;
+      if (local >= 1) continue;
+      p.x += p.vx + Math.sin(elapsed * 0.004 + p.sway) * 0.4;
+      p.y += p.vy - local * 0.35;
+      p.vx *= 1.008;
+      p.vy *= 1.006;
+      const alpha = Math.pow(1 - local, 1.35);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (0.65 + (1 - local) * 0.45), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (elapsed < totalDur) {
+      guestSplashFrame = requestAnimationFrame(tick);
+    } else {
+      finishGuestSplash();
+    }
+  };
+  guestSplashFrame = requestAnimationFrame(tick);
+}
+
+function startGuestSplash() {
+  const splash = $('#guestSplash');
+  if (!splash) return;
+  finishGuestSplash();
+  splash.hidden = false;
+  guestSplashTimer = window.setTimeout(scatterGuestSplash, 2300);
+}
+
+$('#guestSplash')?.addEventListener('click', () => {
+  if (!guestSplashScattering) scatterGuestSplash();
+  else finishGuestSplash();
+});
+
+$('#guestEnterBtn')?.addEventListener('click', () => {
+  clearPassError();
+  sessionStorage.setItem(passSessionKey, '1');
+  sessionStorage.setItem(passModeKey, 'guest');
+  sessionStorage.removeItem(passValueKey);
+  passError.textContent = '';
+  unlockPage('guest', false);
+  render();
+  startGuestSplash();
+});
+
+$('#unlockEditorBtn')?.addEventListener('click', () => {
+  finishGuestSplash();
+  if (!passGate) return;
+  clearPassError();
+  passGate.hidden = false;
+  passGate.classList.remove('is-unlocked');
+  document.body.classList.add('is-pass-locked');
+  passInput.value = '';
+  passError.textContent = '';
+});
+
+$('#passForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = passInput.value.trim();
+  if (!val) {
+    showPassError('请输入访问密码');
+    passInput.focus();
+    return;
+  }
+  let encoded = '';
+  try { encoded = btoa(val); } catch (err) { encoded = ''; }
+  if (encoded === passDigest) {
+    clearPassError();
+    sessionStorage.setItem(passSessionKey, '1');
+    sessionStorage.setItem(passModeKey, 'editor');
+    sessionStorage.setItem(passValueKey, val);
+    passError.textContent = '';
+    unlockPage('editor', false);
+    render();
+    showToast('已解锁编辑模式 ♥');
+  } else {
+    showPassError('密码不对，再试一次');
+    passInput.select();
+  }
+});
+
+const storeKey = 'love-notes-v1';
+
+const initialEntries = [
+  {id:'first-date', date:'2026-10-01', title:'第一次约会：猫咖、电影与晚霞', text:'在猫咖见到了软乎乎的小猫，一起拿着两杯饮料去看《什么意思夫妇》。散场时，天空刚好被染成粉橘色。原来第一次约会，也可以这样轻轻松松地记一整天。', photos:['assets/first-date-cat.jpg','assets/first-date-drinks.jpg','assets/first-date-sunset.jpg']},
+  {id:'second-date', date:'2026-10-05', title:'第二次约会：烧烤和公园的下午', text:'吃了热乎乎的烧烤，后来就在公园里坐着闲聊了一整个下午。阳光从柳叶之间落下来，时间好像忽然变得很慢。', photos:['assets/second-date-bbq.jpg','assets/second-date-park.jpg']},
+  {id:'third-date', date:'2026-10-10', dateLabel:'10 / 10 — 11', title:'第三次约会：明水古城的两天', text:'在济南市章丘区的明水古城，看水边的夕阳慢慢落下，穿过老街，在餐桌对面分享午饭。回到酒店后，两个人又研究半天官宣照的拍照姿势和P图，试了一版又一版，最后看到满意的成品，才发现最折腾的那张也最像我们。原来两天可以装下这么多温柔的瞬间。', photos:['assets/third-date-sunset.jpg','assets/third-date-hands.jpg','assets/third-date-water-town.jpg','assets/third-date-ring.jpg','assets/third-date-dinner.jpg','assets/third-date-us.jpg']},
+  {id:'fourth-date', date:'2026-10-18', title:'第四次约会：送到学校门口的药', text:'感冒一直没好，又懒得去买药吃。她特意跑到学校门口把药送来，后来我们又去天街逛了逛。傍晚的天色慢慢变成橘金色，原来被人惦记着，连生病的日子也会有一点甜。', photos:['assets/fourth-date-tianjie.jpg','assets/fourth-date-tianjie.mp4']},
+  {id:'fifth-date', date:'2026-10-31', dateLabel:'10 / 31 — 11 / 01', title:'第五次约会：夜市、花束和指尖', text:'10 月 31 日晚上去了环联夜市，把各种好吃的都尝了一遍。两天的相处里，也终于把那束白色桔梗花送到了她手里——那是我之前答应欠她的表白鲜花。还有相机前的笑脸和交叠在一起的手。原来最喜欢的，不只是热闹的夜市，还有身边一直是你。', photos:['assets/fifth-date-flowers-1.jpg','assets/fifth-date-flowers-2.jpg','assets/fifth-date-flowers-3.jpg']},
+  {id:'sixth-date', date:'2026-11-14', dateLabel:'11 / 14 — 15', title:'第六次约会：博物馆、万象城和新店', text:'两天里一起去山东博物馆参观，在万象城吃了那家听说很好吃的美食；还逛了赵露思店的济南首店。展馆、商场、好吃的饭和随手拍下的我们，把普通的逛街日子也过得很热闹。', photos:['assets/sixth-date-cover.jpg','assets/sixth-date-mall.jpg','assets/sixth-date-wanxiang.jpg','assets/sixth-date-food.jpg','assets/sixth-date-us-2.jpg','assets/sixth-date-store.jpg']},
+  {id:'seventh-date', date:'2026-11-26', title:'第七次约会：陪我回家与车站甜点', text:'突然很想回家，可学校还有事，生活费也有些紧张，一直犹豫回去还够不够。正拿不准的时候，她说陪我一起回去，一下子帮我做出了最后的决定。那天一起玩了一下午，临走前在车站等车时，戴着手套分吃同一块巧克力甜点。有你在身边，连犹豫都会变成安心。', photos:['assets/seventh-date-dessert.jpg']},
+  {id:'eighth-date', date:'2026-12-03', title:'第八次约会：坐车去陪拔智齿的她', text:'那天她牙疼得厉害，要去拔智齿。想到麻药过劲之后一定会很难受，实在放心不下，下午就坐上高铁去陪她。车厢里很安静，一路上心里却只想着快点到她身边。', photos:['assets/eighth-date-train.jpg']},
+  {id:'ninth-date', date:'2026-12-20', title:'第九次约会：万象城的咖啡与小小制裁', text:'12 月 20 日，一个平常的周末，我们又见面啦！一起在万象城里逛了逛，还尝了尝 M Stand 的咖啡。因为 19 号吃圣代时馋了她一下，今天就被她小小地“制裁”了一番。平平常常的一天，也有了只有我们懂的小趣事。', photos:['assets/ninth-date-sundae.jpg']}
+];
+
+const initialIds = new Set(initialEntries.map((e) => e.id));
+
+let entries = JSON.parse(localStorage.getItem(storeKey) || 'null') || initialEntries.map((e) => ({...e, photos: [...e.photos]}));
+if (entries.some((entry) => entry.id === 'seed')) {
+  entries = entries.filter((entry) => entry.id !== 'seed');
+}
+initialEntries.forEach((item) => {
+  const saved = entries.find((entry) => entry.id === item.id);
+  if (saved) Object.assign(saved, {...item, photos: [...item.photos]});
+  else entries.push({...item, photos: [...item.photos]});
+});
+save();
+
+let tempPhotos = [];
+let activeMonth = 'all';
+let viewMode = 'spread';
+let lbList = [];
+let lbIndex = 0;
+
+function save() {
+  try { localStorage.setItem(storeKey, JSON.stringify(entries)); } catch (err) {}
+}
+
+function cloudUrl(path) {
+  return CLOUD_API_URL.replace(/\/+$/, '') + path;
+}
+
+async function syncFromCloud() {
+  if (!CLOUD_API_URL) return;
+  const pass = getCloudPass();
+  const headers = pass ? { 'X-Diary-Pass': pass } : {};
+  try {
+    const res = await fetch(cloudUrl('/api/state'), { headers });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.loveStart) {
+      localStorage.setItem('love-start', data.loveStart);
+      updateDays();
+    }
+    if (Array.isArray(data.entries)) {
+      const merged = initialEntries.map((e) => ({...e, photos: [...e.photos]}));
+      const seen = new Set(merged.map((e) => e.id));
+      data.entries.forEach((item) => {
+        if (item && item.id && !seen.has(item.id)) {
+          seen.add(item.id);
+          merged.push({
+            id: item.id,
+            date: item.date,
+            title: item.title,
+            text: item.text || '',
+            photos: Array.isArray(item.photos) ? item.photos : []
+          });
+        }
+      });
+      entries = merged;
+      save();
+      render();
+    }
+  } catch (err) {}
+}
+
+async function pushEntryToCloud(entry) {
+  if (!CLOUD_API_URL) {
+    showToast('已保存在本地（配置云端地址后即可双端同步）');
+    return;
+  }
+  const pass = getCloudPass();
+  if (!pass) {
+    showToast('已保存在本地，重新输入密码后可同步到云端');
+    return;
+  }
+  showToast('正在同步到云端…');
+  try {
+    const res = await fetch(cloudUrl('/api/entries'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Diary-Pass': pass },
+      body: JSON.stringify(entry)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showToast('已同步到云端，对方打开也能看到 ♥');
+  } catch (err) {
+    showToast('云端同步失败，已暂存在本地');
+  }
+}
+
+async function deleteEntryFromCloud(id) {
+  if (!CLOUD_API_URL) return;
+  const pass = getCloudPass();
+  if (!pass) return;
+  try {
+    const res = await fetch(cloudUrl('/api/entries/' + encodeURIComponent(id)), {
+      method: 'DELETE',
+      headers: { 'X-Diary-Pass': pass }
+    });
+    if (res.ok) showToast('已从云端删除');
+  } catch (err) {}
+}
+
+async function pushLoveStartToCloud(loveStart) {
+  if (!CLOUD_API_URL) return;
+  const pass = getCloudPass();
+  if (!pass) return;
+  try {
+    const res = await fetch(cloudUrl('/api/love-start'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Diary-Pass': pass },
+      body: JSON.stringify({ loveStart })
+    });
+    if (res.ok) showToast('纪念日已同步到云端 ♥');
+  } catch (err) {}
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+}
+
+function formatDate(date) {
+  const d = new Date(date + 'T12:00:00');
+  const weeks = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  return {
+    ym: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`,
+    day: `${String(d.getDate()).padStart(2, '0')} / ${weeks[d.getDay()]}`,
+    short: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`,
+    monthKey: date.slice(0, 7),
+    monthLabel: `${d.getMonth() + 1} 月`
+  };
+}
+
+function renderStats() {
+  const totalPhotos = entries.reduce((sum, e) => sum + e.photos.filter((p) => !/\.mp4$/i.test(p)).length, 0);
+  $('#entryCountStat').textContent = String(entries.length).padStart(2, '0');
+  $('#photoCountStat').textContent = String(totalPhotos);
+}
+
+function renderFilters() {
+  const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+  const counts = new Map();
+  sorted.forEach((e) => {
+    const key = e.date.slice(0, 7);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  });
+  if (activeMonth !== 'all' && !counts.has(activeMonth)) activeMonth = 'all';
+
+  const buttons = [
+    `<button class="filter-pill ${activeMonth === 'all' ? 'is-active' : ''}" data-month="all" type="button">全部 <span>${String(entries.length).padStart(2, '0')}</span></button>`
+  ];
+  for (const [key, count] of counts.entries()) {
+    const monthNum = parseInt(key.slice(5, 7), 10);
+    buttons.push(
+      `<button class="filter-pill ${activeMonth === key ? 'is-active' : ''}" data-month="${key}" type="button">${monthNum} 月 <span>${String(count).padStart(2, '0')}</span></button>`
+    );
+  }
+  $('#monthFilters').innerHTML = buttons.join('');
+}
+
+function renderSpread(filtered, chapterMap) {
+  const list = $('#timelineList');
+  list.innerHTML = '';
+  filtered.forEach((e, idx) => {
+    const d = formatDate(e.date);
+    const count = e.photos.length;
+    const layout = count === 1 ? 'photos--one' : count === 2 ? 'photos--two' : count === 3 ? 'photos--three' : count === 4 ? 'photos--four' : 'photos--many';
+    const dateText = `${d.ym} · ${e.dateLabel || d.day}`;
+    const photos = count
+      ? `<div class="photos ${layout}">${e.photos.map((p, j) => {
+          if (/\.mp4$/i.test(p)) {
+            return `<div class="media-tile media-tile--video"><video src="${p}" controls preload="metadata" aria-label="${escapeHtml(e.title)} · 视频 ${j + 1}"></video><span class="media-badge">VIDEO</span></div>`;
+          }
+          return `<div class="media-tile"><img src="${p}" alt="${escapeHtml(e.title)} · 照片 ${j + 1}" loading="lazy" decoding="async" data-title="${escapeHtml(e.title)}" data-date="${escapeHtml(dateText)}"></div>`;
+        }).join('')}</div>`
+      : `<div class="photos photos--one"><div class="placeholder-photo" aria-label="等待一张照片"></div></div>`;
+
+    const chapterNo = String(chapterMap.get(e.id) || idx + 1).padStart(2, '0');
+    const isAlt = idx % 2 === 1 ? ' entry--alt' : '';
+
+    list.insertAdjacentHTML(
+      'beforeend',
+      `<article class="entry${isAlt}">
+        <div class="entry-aside">
+          <div class="entry-chapter">${chapterNo}</div>
+          <div class="entry-date">
+            <span>${d.ym}</span>
+            <b>${e.dateLabel || d.day}</b>
+          </div>
+        </div>
+        <div class="entry-card">
+          <div class="entry-copy">
+            <div class="entry-kicker">
+              <span>${dateText}</span>
+              <span>${String(count).padStart(2, '0')} 张瞬间</span>
+            </div>
+            <h3>${escapeHtml(e.title)}</h3>
+            <p>${escapeHtml(e.text || '今天也值得被好好记住。')}</p>
+            <div class="entry-sign">
+              <span>记录于 ${d.short}</span>
+              <span class="entry-sign-actions">
+                ${!isGuestMode() && !initialIds.has(e.id) ? `<button type="button" class="entry-delete" data-delete-id="${escapeHtml(e.id)}">删除</button>` : ''}
+                <span class="entry-heart" aria-hidden="true">♥</span>
+              </span>
+            </div>
+          </div>
+          ${photos}
+        </div>
+      </article>`
+    );
+  });
+  observeEntries();
+}
+
+function renderGallery(filtered) {
+  const grid = $('#galleryGrid');
+  const tiles = [];
+  filtered.forEach((e) => {
+    const d = formatDate(e.date);
+    const dateText = `${d.ym} · ${e.dateLabel || d.day}`;
+    e.photos.forEach((p, j) => {
+      if (/\.mp4$/i.test(p)) return;
+      tiles.push(
+        `<figure class="gallery-tile">
+          <img src="${p}" alt="${escapeHtml(e.title)} · 照片 ${j + 1}" loading="lazy" decoding="async" data-title="${escapeHtml(e.title)}" data-date="${escapeHtml(dateText)}" />
+          <figcaption>
+            <span>${d.short}</span>
+            <strong>${escapeHtml(e.title)}</strong>
+          </figcaption>
+        </figure>`
+      );
+    });
+  });
+  grid.innerHTML = tiles.join('');
+}
+
+function render() {
+  const chronological = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+  const chapterMap = new Map(chronological.map((e, i) => [e.id, i + 1]));
+  const sortedDesc = [...chronological].reverse();
+  const filtered = activeMonth === 'all' ? sortedDesc : sortedDesc.filter((e) => e.date.startsWith(activeMonth));
+
+  renderStats();
+  renderFilters();
+
+  const list = $('#timelineList');
+  const gallery = $('#galleryGrid');
+  const empty = $('#emptyNote');
+
+  if (!filtered.length) {
+    list.innerHTML = '';
+    gallery.innerHTML = '';
+    list.hidden = true;
+    gallery.hidden = true;
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  if (viewMode === 'spread') {
+    list.hidden = false;
+    gallery.hidden = true;
+    renderSpread(filtered, chapterMap);
+  } else {
+    list.hidden = true;
+    gallery.hidden = false;
+    renderGallery(filtered);
+  }
+}
+
+function observeEntries() {
+  const items = document.querySelectorAll('.entry');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (obs) => {
+      obs.forEach((o) => {
+        if (o.isIntersecting) {
+          o.target.classList.add('is-visible');
+          io.unobserve(o.target);
+        }
+      });
+    },
+    {threshold: 0.08, rootMargin: '0px 0px -24px 0px'}
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+function updateDays() {
+  const val = localStorage.getItem('love-start');
+  if (!val) {
+    $('#dayCount').textContent = '∞';
+    $('#headerDayCount').textContent = '∞';
+    return;
+  }
+  const now = new Date();
+  const start = new Date(val + 'T00:00:00');
+  const days = Math.max(1, Math.floor((now - start) / 86400000) + 1).toLocaleString('zh-CN');
+  $('#dayCount').textContent = days;
+  $('#headerDayCount').textContent = days;
+  $('#loveDate').value = val;
+}
+
+function openComposer(prefill = '') {
+  if (isGuestMode()) {
+    showToast('当前为游客模式，输入密码后可操作');
+    return;
+  }
+  $('#entryForm').reset();
+  tempPhotos = [];
+  $('#photoPreview').innerHTML = '';
+  $('#entryDate').valueAsDate = new Date();
+  $('#entryTitle').value = prefill;
+  $('#composer').showModal();
+}
+
+function renderUploadPreview() {
+  $('#photoPreview').innerHTML = tempPhotos
+    .map(
+      (p, i) =>
+        `<div class="preview-item">
+          <img src="${p}" alt="照片预览 ${i + 1}">
+          <button type="button" class="preview-remove" data-index="${i}" aria-label="移除照片">×</button>
+        </div>`
+    )
+    .join('');
+}
+
+function compressImage(file, maxDim = 1280, quality = 0.78) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onerror = rej;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => res(reader.result);
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        try { res(canvas.toDataURL('image/jpeg', quality)); }
+        catch { res(reader.result); }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openLightbox(imgs, idx) {
+  lbList = imgs;
+  lbIndex = idx;
+  updateLightbox();
+  $('#lightbox').showModal();
+}
+
+function updateLightbox() {
+  const cur = lbList[lbIndex];
+  if (!cur) return;
+  $('#lightboxImg').src = cur.src;
+  $('#lightboxImg').alt = cur.alt || '';
+  $('#lightboxTitle').textContent = cur.dataset.title || cur.alt || '';
+  $('#lightboxDate').textContent = cur.dataset.date || '';
+  $('#lightboxCounter').textContent =
+    lbList.length > 1 ? `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}` : '';
+  $('#lightboxPrev').style.display = lbList.length > 1 ? '' : 'none';
+  $('#lightboxNext').style.display = lbList.length > 1 ? '' : 'none';
+}
+
+function stepLightbox(dir) {
+  if (lbList.length < 2) return;
+  lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+  updateLightbox();
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  const isSpread = mode === 'spread';
+  $('#viewSpread').classList.toggle('is-active', isSpread);
+  $('#viewGallery').classList.toggle('is-active', !isSpread);
+  $('#viewSpread').setAttribute('aria-pressed', String(isSpread));
+  $('#viewGallery').setAttribute('aria-pressed', String(!isSpread));
+  render();
+}
+
+$('#openComposer').onclick = () => openComposer();
+$('#openComposer2').onclick = () => openComposer();
+$('#editDate').onclick = () => {
+  if (isGuestMode()) { showToast('当前为游客模式，输入密码后可操作'); return; }
+  $('#dateDialog').showModal();
+};
+$('#headerDateBtn').onclick = () => {
+  if (isGuestMode()) return;
+  $('#dateDialog').showModal();
+};
+$('#viewSpread').onclick = () => setViewMode('spread');
+$('#viewGallery').onclick = () => setViewMode('gallery');
+
+$('#monthFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-pill');
+  if (!btn) return;
+  activeMonth = btn.dataset.month;
+  render();
+});
+
+document.querySelectorAll('.moment-note').forEach((b) => {
+  b.onclick = () => openComposer(b.dataset.prompt);
+});
+
+$('#entryPhotos').onchange = async (e) => {
+  const files = Array.from(e.target.files).slice(0, Math.max(0, 6 - tempPhotos.length));
+  for (const file of files) {
+    tempPhotos.push(await compressImage(file));
+  }
+  renderUploadPreview();
+};
+
+$('#photoPreview').addEventListener('click', (e) => {
+  const btn = e.target.closest('.preview-remove');
+  if (!btn) return;
+  tempPhotos.splice(Number(btn.dataset.index), 1);
+  renderUploadPreview();
+});
+
+$('#timelineList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.entry-delete');
+  if (!btn) return;
+  if (isGuestMode()) { showToast('当前为游客模式，输入密码后可操作'); return; }
+  const id = btn.dataset.deleteId;
+  if (!id || !window.confirm('确定删除这篇日记吗？')) return;
+  entries = entries.filter((item) => item.id !== id);
+  save();
+  render();
+  deleteEntryFromCloud(id);
+});
+
+$('#entryForm').addEventListener('submit', (e) => {
+  if (e.submitter?.value === 'cancel') return;
+  if (isGuestMode()) {
+    e.preventDefault();
+    showToast('当前为游客模式，输入密码后可操作');
+    return;
+  }
+  const title = $('#entryTitle').value.trim();
+  if (!title) {
+    e.preventDefault();
+    return;
+  }
+  const newEntry = {
+    id: crypto.randomUUID(),
+    date: $('#entryDate').value,
+    title,
+    text: $('#entryText').value.trim(),
+    photos: [...tempPhotos]
+  };
+  entries.unshift(newEntry);
+  activeMonth = 'all';
+  save();
+  render();
+  pushEntryToCloud(newEntry);
+});
+
+$('#dateForm').addEventListener('submit', (e) => {
+  if (e.submitter?.value === 'cancel') return;
+  if (isGuestMode()) {
+    e.preventDefault();
+    showToast('当前为游客模式，输入密码后可操作');
+    return;
+  }
+  const val = $('#loveDate').value;
+  localStorage.setItem('love-start', val);
+  updateDays();
+  pushLoveStartToCloud(val);
+});
+
+document.addEventListener('click', (e) => {
+  const img = e.target.closest('.photos img, .hero-showcase img, .gallery-tile img');
+  if (!img) return;
+  const group = img.closest('.photos') || img.closest('.hero-showcase') || img.closest('.gallery-wall');
+  const imgs = Array.from(group.querySelectorAll('img'));
+  openLightbox(imgs, Math.max(0, imgs.indexOf(img)));
+});
+
+$('#lightboxClose').onclick = () => $('#lightbox').close();
+$('#lightboxPrev').onclick = () => stepLightbox(-1);
+$('#lightboxNext').onclick = () => stepLightbox(1);
+$('#lightbox').addEventListener('click', (e) => {
+  if (e.target === $('#lightbox')) $('#lightbox').close();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!$('#lightbox').open) return;
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
+  else if (e.key === 'ArrowRight') stepLightbox(1);
+});
+
+window.addEventListener(
+  'scroll',
+  () => {
+    $('#siteHeader')?.classList.toggle('is-scrolled', window.scrollY > 14);
+  },
+  {passive: true}
+);
+
+$('#year').textContent = new Date().getFullYear();
+render();
+updateDays();
+if (sessionStorage.getItem(passSessionKey) === '1') syncFromCloud();
+
+const yearGate = $('#yearGate');
+const yearReview = $('#yearReview');
+const reviewMusic = $('#reviewMusic');
+const REVIEW_MUSIC_START = 63;
+const REVIEW_MUSIC_END = 108;
+let reviewTimer = 0;
+let particleFrame = 0;
+let particleItems = [];
+const yearReviewItems = () => entries
+  .slice()
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .flatMap((entry) => (entry.photos || []).map((src) => ({src, title: entry.title, date: entry.dateLabel || entry.date, video: /\.mp4(?:$|[?#])/i.test(src)})));
+function startReviewMusic() {
+  if (!reviewMusic) return;
+  reviewMusic.volume = 0.42;
+  reviewMusic.currentTime = REVIEW_MUSIC_START;
+  reviewMusic.loop = false;
+  reviewMusic.ontimeupdate = () => {
+    if (reviewMusic.currentTime >= Math.min(REVIEW_MUSIC_END, reviewMusic.duration || REVIEW_MUSIC_END)) {
+      reviewMusic.currentTime = REVIEW_MUSIC_START;
+    }
+  };
+  reviewMusic.play().catch(() => {});
+}
+function fadeReviewMusic() {
+  if (!reviewMusic) return;
+  const startVolume = reviewMusic.volume;
+  const startedAt = performance.now();
+  const fade = (now) => {
+    const progress = Math.min(1, (now - startedAt) / 900);
+    reviewMusic.volume = startVolume * (1 - progress);
+    if (progress < 1) requestAnimationFrame(fade);
+    else { reviewMusic.pause(); reviewMusic.currentTime = REVIEW_MUSIC_START; reviewMusic.volume = 0.42; }
+  };
+  requestAnimationFrame(fade);
+}
+function startYearReview() {
+  const items = yearReviewItems();
+  if (!items.length) { finishYearReview(); return; }
+  yearReview.hidden = false;
+  yearReview.classList.remove('is-blessing', 'is-scattering');
+  $('#yearBlessing').classList.remove('is-visible');
+  startReviewMusic();
+  let index = 0;
+  const showNext = () => {
+    if (index >= items.length) { showYearBlessing(); return; }
+    const group = items.slice(index, index + 1);
+    const frame = $('#reviewFrame');
+    const slide = $('#reviewSlide');
+    slide.classList.add('is-changing');
+    window.setTimeout(async () => {
+      frame.replaceChildren();
+      const readyTasks = [];
+      group.forEach((item, offset) => {
+        const tile = document.createElement('figure');
+        tile.className = 'review-tile';
+        tile.style.animationDelay = `${offset * 90}ms`;
+        const media = document.createElement(item.video ? 'video' : 'img');
+        media.src = item.src;
+        media.alt = item.video ? `${item.title} 视频` : item.title;
+        if (item.video) {
+          media.muted = true; media.autoplay = true; media.playsInline = true; media.loop = true;
+          media.controls = true; media.preload = 'auto';
+          readyTasks.push(new Promise(resolve => {
+            const settle = () => resolve();
+            media.addEventListener('loadeddata', settle, {once:true});
+            media.addEventListener('error', settle, {once:true});
+            window.setTimeout(settle, 1300);
+          }));
+        } else {
+          media.loading = 'eager'; media.decoding = 'async';
+          readyTasks.push(media.decode().catch(() => {}));
+          media.addEventListener('error', () => tile.classList.add('review-tile--error'), {once:true});
+        }
+        const label = document.createElement('figcaption');
+        label.className = 'review-tile__label';
+        const date = document.createElement('span'); date.textContent = item.date;
+        const title = document.createElement('strong'); title.textContent = `${item.title}${item.video ? ' · 视频' : ''}`;
+        label.append(date, title); tile.append(media, label); frame.append(tile);
+      });
+      await Promise.all(readyTasks);
+      frame.querySelectorAll('video').forEach(video => { video.play().catch(() => { video.controls = true; }); });
+      $('#reviewWash').style.backgroundImage = `url("${group[0].src.replace(/["\\]/g, '')}")`;
+      $('#reviewDate').textContent = group[0].date;
+      $('#reviewTitle').textContent = `${group[0].title}${group[0].video ? ' · 视频' : ''}`;
+      $('#reviewCount').textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      $('#reviewChapter').textContent = 'OUR YEAR IN MOMENTS';
+      $('#reviewProgress').style.transition = 'none';
+      $('#reviewProgress').style.width = `${((index + group.length) / items.length) * 100}%`;
+      void $('#reviewProgress').offsetWidth;
+      slide.classList.remove('is-changing');
+      reviewTimer = window.setTimeout(() => { index += group.length; showNext(); }, group.some(item => item.video) ? 2600 : 1600);
+    }, 180);
+  };
+  showNext();
+}
+function showYearBlessing() {
+  window.clearTimeout(reviewTimer);
+  fadeReviewMusic();
+  yearReview.classList.add('is-blessing');
+  $('#yearBlessing').classList.add('is-visible');
+  window.setTimeout(scatterBlessing, 5200);
+}
+function scatterBlessing() {
+  const canvas = $('#yearParticles');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  ctx.scale(dpr, dpr);
+  const w = window.innerWidth, h = window.innerHeight;
+  const off = document.createElement('canvas');
+  off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+  const octx = off.getContext('2d'); octx.scale(dpr, dpr);
+  octx.textAlign = 'center'; octx.textBaseline = 'middle';
+  octx.fillStyle = '#fff7ef'; octx.font = `600 ${Math.min(54, w * .085)}px serif`;
+  octx.fillText('明年也一起', w / 2, h / 2);
+  const pixels = octx.getImageData(0, 0, off.width, off.height).data;
+  particleItems = [];
+  const stride = Math.max(5, Math.round(7 * dpr));
+  for (let y = 0; y < off.height; y += stride) for (let x = 0; x < off.width; x += stride) {
+    if (pixels[(y * off.width + x) * 4 + 3] > 100) particleItems.push({x:x/dpr, y:y/dpr, vx:(Math.random()-.5)*10, vy:(Math.random()-.8)*10, life:1, size:1+Math.random()*2, hue:Math.random()>.5?'#f2b9a9':'#fff7ef'});
+  }
+  yearReview.classList.add('is-scattering');
+  const begin = performance.now();
+  const draw = (now) => {
+    const elapsed = now - begin;
+    ctx.clearRect(0, 0, w, h);
+    particleItems.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= 1.012; p.vy = p.vy * 1.012 + .035; p.life = Math.max(0, 1 - elapsed / 1500); ctx.globalAlpha = p.life; ctx.fillStyle = p.hue; ctx.fillRect(p.x, p.y, p.size, p.size); });
+    ctx.globalAlpha = 1;
+    if (elapsed < 1550) particleFrame = requestAnimationFrame(draw);
+    else finishYearReview();
+  };
+  cancelAnimationFrame(particleFrame);
+  particleFrame = requestAnimationFrame(draw);
+}
+function finishYearReview() {
+  window.clearTimeout(reviewTimer);
+  reviewMusic?.pause();
+  if (reviewMusic) { reviewMusic.currentTime = REVIEW_MUSIC_START; reviewMusic.volume = 0.42; }
+  cancelAnimationFrame(particleFrame);
+  yearReview.hidden = true;
+  yearReview.classList.remove('is-blessing', 'is-scattering');
+  $('#yearBlessing').classList.remove('is-visible');
+  $('#yearParticles').getContext('2d')?.clearRect(0, 0, $('#yearParticles').width, $('#yearParticles').height);
+  $('#timeline')?.scrollIntoView({behavior:'smooth'});
+}
+const closeYearGate = (target) => {
+  yearGate?.classList.add('is-leaving');
+  if (target === 'compose' && !isGuestMode()) setTimeout(() => openComposer(), 420);
+  if (target === 'review') setTimeout(startYearReview, 650);
+};
+$('#reviewYear')?.addEventListener('click', () => closeYearGate('review'));
+$('#beginYear')?.addEventListener('click', () => closeYearGate('compose'));
+$('#skipReview')?.addEventListener('click', showYearBlessing);
+$('#finishReview')?.addEventListener('click', finishYearReview);
+$('#composerClose')?.addEventListener('click', () => $('#composer').close());
+$('#dateDialogClose')?.addEventListener('click', () => $('#dateDialog').close());
+window.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const splash = $('#guestSplash');
+  if (splash && !splash.hidden) {
+    if (!guestSplashScattering) scatterGuestSplash();
+    else finishGuestSplash();
+    return;
+  }
+  if (!isGuestMode() && !document.body.classList.contains('is-pass-locked') && !yearGate?.classList.contains('is-leaving')) {
+    closeYearGate('review');
+  }
+});
+
+// Global tactile button press & spring overshoot feedback
+const PRESS_SELECTOR = 'button:not(:disabled), a.btn-ink, .site-nav a';
+let activePressBtn = null;
+const springTimers = new WeakMap();
+
+function releasePressBtn(triggerSpring) {
+  const btn = activePressBtn;
+  if (!btn) return;
+  activePressBtn = null;
+  btn.classList.remove('is-pressing');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!triggerSpring || reduceMotion) return;
+  btn.classList.remove('is-spring-back');
+  void btn.offsetWidth;
+  btn.classList.add('is-spring-back');
+  const prevTimer = springTimers.get(btn);
+  if (prevTimer) window.clearTimeout(prevTimer);
+  const cleanup = () => {
+    btn.classList.remove('is-spring-back');
+    btn.removeEventListener('animationend', cleanup);
+    const t = springTimers.get(btn);
+    if (t) { window.clearTimeout(t); springTimers.delete(btn); }
+  };
+  btn.addEventListener('animationend', cleanup);
+  springTimers.set(btn, window.setTimeout(cleanup, 480));
+}
+
+document.addEventListener('pointerdown', (e) => {
+  const btn = e.target.closest(PRESS_SELECTOR);
+  if (!btn) return;
+  if (isGuestMode() && btn.id === 'headerDateBtn') return;
+  btn.classList.remove('is-spring-back');
+  activePressBtn = btn;
+  btn.classList.add('is-pressing');
+});
+window.addEventListener('pointerup', () => releasePressBtn(true));
+window.addEventListener('pointercancel', () => releasePressBtn(false));
+window.addEventListener('blur', () => releasePressBtn(false));
+document.addEventListener('pointerout', (e) => {
+  if (activePressBtn && e.target === activePressBtn && !activePressBtn.contains(e.relatedTarget)) {
+    releasePressBtn(false);
+  }
+});
+
+    </script>
+  </body>
+</html>
